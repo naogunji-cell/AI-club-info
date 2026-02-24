@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Archivo:wght@700;900&display=swap');
+
+:root {
+  --bg: #f6f1e9;
+  --ink: #1c1a18;
+  --accent: #ff6b2d;
+  --accent-2: #0d9f91;
+  --panel: #fffdf9;
+  --shadow: rgba(17, 16, 14, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 90% 5%, #ffddc9 0, #ffddc900 30%),
+    radial-gradient(circle at 10% 20%, #d3efe8 0, #d3efe800 40%),
+    var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  min-height: 72vh;
+  padding: 1.2rem clamp(1rem, 3vw, 3rem) 3rem;
+}
+
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  margin: 0;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+}
+
+.cta {
+  text-decoration: none;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.hero-content {
+  margin-top: 4.2rem;
+  max-width: 760px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid #b8b0a7;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  white-space: pre-line;
+  margin: 1rem 0 0;
+  font-size: clamp(2rem, 6vw, 4.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.lead {
+  max-width: 60ch;
+  font-size: 1.05rem;
+}
+
+main {
+  width: min(1100px, 92%);
+  margin: 0 auto 4rem;
+}
+
+section {
+  margin-top: 3rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.4rem, 3.6vw, 2rem);
+}
+
+.club-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.9rem;
+}
+
+.club-card {
+  grid-column: span 4;
+  background: var(--panel);
+  border: 1px solid #ddd5cd;
+  border-radius: 18px;
+  padding: 1.2rem;
+  box-shadow: 0 10px 25px var(--shadow);
+  transform: translateY(10px);
+  opacity: 0;
+  animation: rise 0.65s ease forwards;
+}
+
+.club-card:nth-child(2) { animation-delay: 0.08s; }
+.club-card:nth-child(3) { animation-delay: 0.16s; }
+.club-card:nth-child(4) { animation-delay: 0.24s; }
+.club-card:nth-child(5) { animation-delay: 0.32s; }
+
+.tag {
+  margin: 0;
+  color: var(--accent-2);
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.club-card h3 {
+  margin: 0.3rem 0;
+  font-size: 1.25rem;
+}
+
+.club-card p {
+  margin: 0;
+}
+
+.schedule {
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid #ddd5cd;
+  padding: 1.3rem;
+}
+
+.schedule ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.schedule li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  border-top: 1px dashed #d4cbc3;
+  padding: 0.85rem 0;
+}
+
+.schedule li:first-child {
+  border-top: 0;
+}
+
+.schedule span {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.join {
+  text-align: center;
+  background: linear-gradient(140deg, #0d9f91, #177a94);
+  color: #fff;
+  border-radius: 24px;
+  padding: 2.1rem 1rem;
+}
+
+.join ol {
+  text-align: left;
+  width: min(460px, 88%);
+  margin: 0.6rem auto 1.3rem;
+}
+
+.join-button {
+  display: inline-block;
+  background: #fff;
+  color: #0d7d72;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  font-weight: 700;
+}
+
+footer {
+  text-align: center;
+  padding: 1.8rem 1rem 2.8rem;
+  color: #5a544f;
+  font-size: 0.9rem;
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .club-card {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero {
+    min-height: auto;
+    padding-bottom: 1rem;
+  }
+
+  .hero-content {
+    margin-top: 2.3rem;
+  }
+
+  .club-grid {
+    gap: 0.7rem;
+  }
+
+  .club-card {
+    grid-column: span 12;
+  }
+
+  .schedule li {
+    font-size: 0.95rem;
+  }
+}
